@@ -153,8 +153,8 @@
         <input id="nameInput" type="text" placeholder="Ví dụ: Blox Fruits cày đêm" />
       </div>
       <div class="field">
-        <label for="urlInput">Link Roblox (dạng /games/...?privateServerLinkCode=... hoặc roblox://...)</label>
-        <input id="urlInput" type="text" placeholder="https://www.roblox.com/games/..." />
+        <label for="urlInput">Link Roblox (/games/...?privateServerLinkCode=..., /share?code=..., hoặc roblox://...)</label>
+        <input id="urlInput" type="text" placeholder="https://www.roblox.com/share?code=..." />
       </div>
       <div class="form-actions">
         <button class="btn btn-green" onclick="saveServer()">Lưu</button>
@@ -185,6 +185,12 @@
       const codeMatch = raw.match(/[?&](?:privateServerLinkCode|linkCode)=([^&]+)/);
       if (placeMatch && codeMatch) {
         return `roblox://placeId=${placeMatch[1]}&linkCode=${codeMatch[1]}`;
+      }
+      const shareMatch = raw.match(/\/share(?:-links)?\?[^#]*\bcode=([^&]+)/);
+      if (shareMatch) {
+        const typeMatch = raw.match(/[?&]type=([^&]+)/);
+        const type = typeMatch ? typeMatch[1] : "Server";
+        return `roblox://navigation/share_links?code=${shareMatch[1]}&type=${type}`;
       }
       return null;
     }
@@ -234,7 +240,7 @@
       }
       const uri = toRobloxUri(rawUrl);
       if (!uri) {
-        msg.textContent = "Link không hợp lệ. Cần có /games/<ID> và privateServerLinkCode=... (hoặc roblox://...).";
+        msg.textContent = "Link không hợp lệ. Hỗ trợ /games/...?privateServerLinkCode=..., /share?code=..., hoặc roblox://...";
         return;
       }
 
@@ -285,7 +291,14 @@
         const meta = document.createElement("div");
         meta.className = "card-meta";
         const placeMatch = item.uri.match(/placeId=(\d+)/);
-        meta.textContent = placeMatch ? `Place ID: ${placeMatch[1]}` : "Roblox Deep Link";
+        const shareMatch = item.uri.match(/share_links\?code=([^&]+)/);
+        if (placeMatch) {
+          meta.textContent = `Place ID: ${placeMatch[1]}`;
+        } else if (shareMatch) {
+          meta.textContent = `Share Code (${shareMatch[1].slice(0, 8)}...) · Dùng trên điện thoại`;
+        } else {
+          meta.textContent = "Roblox Deep Link";
+        }
 
         const actions = document.createElement("div");
         actions.className = "card-actions";
