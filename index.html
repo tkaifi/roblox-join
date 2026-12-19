@@ -173,10 +173,28 @@
     .btn:active { transform: scale(0.98); }
 
     .btn-primary {
-      background: rgba(255, 255, 255, 0.28);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%);
       border-color: rgba(255, 255, 255, 0.6);
     }
-    .btn-primary:hover { background: rgba(255, 255, 255, 0.4); }
+    .btn-primary:hover { background: rgba(255, 255, 255, 0.42); }
+
+    .btn-join {
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.34) 0%, rgba(22, 163, 74, 0.18) 100%);
+      border-color: rgba(134, 239, 172, 0.65);
+    }
+    .btn-join:hover { background: rgba(34, 197, 94, 0.46); }
+
+    .btn-edit {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.32) 0%, rgba(37, 99, 235, 0.16) 100%);
+      border-color: rgba(147, 197, 253, 0.62);
+    }
+    .btn-edit:hover { background: rgba(59, 130, 246, 0.44); }
+
+    .btn-del {
+      background: linear-gradient(145deg, rgba(239, 68, 68, 0.32) 0%, rgba(220, 38, 38, 0.16) 100%);
+      border-color: rgba(252, 165, 165, 0.62);
+    }
+    .btn-del:hover { background: rgba(239, 68, 68, 0.44); }
 
     .panel {
       background: var(--glass-bg-strong);
@@ -500,7 +518,7 @@
         actions.className = "card-actions";
 
         const joinBtn = document.createElement("a");
-        joinBtn.className = "btn btn-primary btn-join";
+        joinBtn.className = "btn btn-join";
         joinBtn.href = item.uri;
         joinBtn.textContent = "Vào";
 
@@ -515,12 +533,12 @@
         };
 
         const editBtn = document.createElement("button");
-        editBtn.className = "btn";
+        editBtn.className = "btn btn-edit";
         editBtn.textContent = "Sửa";
         editBtn.onclick = () => openForm(item.id);
 
         const delBtn = document.createElement("button");
-        delBtn.className = "btn";
+        delBtn.className = "btn btn-del";
         delBtn.textContent = "Xóa";
         delBtn.onclick = () => deleteServer(item.id);
 
