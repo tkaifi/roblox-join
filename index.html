@@ -309,25 +309,22 @@
     </div>
 
     <div class="header">
-      <h1>Server VIP Roblox</h1>
-      <button class="btn btn-gold" onclick="openForm()">+ Thêm Server VIP</button>
+      <h1>Server VIP</h1>
+      <button class="btn btn-gold" onclick="openForm()">+ Thêm</button>
     </div>
-    <p class="sub">
-      Dữ liệu lưu riêng trên trình duyệt máy bạn (<code>localStorage</code>), không đồng bộ công khai.
-    </p>
 
     <div id="formPanel" class="panel hidden">
-      <h2 id="formTitle">Thêm Server VIP</h2>
+      <h2 id="formTitle">Thêm Server</h2>
       <div class="field">
-        <label for="nameInput">Tên server</label>
-        <input id="nameInput" type="text" placeholder="Ví dụ: Blox Fruits cày đêm" />
+        <label for="nameInput">Tên</label>
+        <input id="nameInput" type="text" placeholder="Ví dụ: Blox Fruits" />
       </div>
       <div class="field">
-        <label for="urlInput">Link Roblox (/games/...?privateServerLinkCode=..., /share?code=..., hoặc roblox://...)</label>
-        <input id="urlInput" type="text" placeholder="https://www.roblox.com/share?code=..." />
+        <label for="urlInput">Link Roblox</label>
+        <input id="urlInput" type="text" placeholder="https://www.roblox.com/..." />
       </div>
       <div class="form-actions">
-        <button class="btn btn-gold" onclick="saveServer()">Lưu Server</button>
+        <button class="btn btn-gold" onclick="saveServer()">Lưu</button>
         <button class="btn btn-outline" onclick="closeForm()">Hủy</button>
       </div>
       <div id="msg" class="msg"></div>
@@ -452,7 +449,7 @@
       if (servers.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty";
-        empty.innerHTML = 'Chưa có server VIP nào.<br/>Bấm <strong>"+ Thêm Server VIP"</strong> ở trên để tạo thẻ đầu tiên.';
+        empty.textContent = "Chưa có server nào.";
         list.appendChild(empty);
         return;
       }
@@ -463,6 +460,7 @@
 
         const top = document.createElement("div");
         top.className = "card-top";
+        top.style.marginBottom = "12px";
 
         const title = document.createElement("div");
         title.className = "card-title";
@@ -472,13 +470,9 @@
         badge.className = "badge-gold";
         const placeMatch = item.uri.match(/placeId=(\d+)/);
         const shareMatch = item.uri.match(/share_links\?code=([^&]+)/);
-        badge.textContent = placeMatch ? `Place ${placeMatch[1]}` : (shareMatch ? "Mobile Share" : "Deep Link");
+        badge.textContent = placeMatch ? `ID ${placeMatch[1]}` : (shareMatch ? "Mobile" : "Link");
 
         top.append(title, badge);
-
-        const meta = document.createElement("div");
-        meta.className = "card-meta";
-        meta.textContent = item.uri;
 
         const actions = document.createElement("div");
         actions.className = "card-actions";
@@ -486,7 +480,7 @@
         const joinBtn = document.createElement("a");
         joinBtn.className = "btn btn-gold btn-join";
         joinBtn.href = item.uri;
-        joinBtn.textContent = "Vào ngay";
+        joinBtn.textContent = "Vào";
 
         const copyBtn = document.createElement("button");
         copyBtn.className = "btn btn-outline";
@@ -509,7 +503,7 @@
         delBtn.onclick = () => deleteServer(item.id);
 
         actions.append(joinBtn, copyBtn, editBtn, delBtn);
-        card.append(top, meta, actions);
+        card.append(top, actions);
         list.appendChild(card);
       });
     }
