@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vincent · Quản lý Server VIP Roblox</title>
+  <title>Vincent · Server VIP & Donate</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-soft: #fef9c3;
-      --border: #e5e7eb;
-      --border-strong: #facc15;
+      /* Khi nào có ảnh nền, chỉ cần thay none -> url('ten-anh.jpg') */
+      --bg-image: none;
+      --bg-color: #ffffff;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-outline: rgba(17, 24, 39, 0.1);
+      --yellow: #ffd600;
+      --yellow-dark: #eab308;
+      --yellow-soft: rgba(254, 240, 138, 0.75);
       --text: #111827;
-      --muted: #6b7280;
-      --gold: #ffd600;
-      --gold-dark: #eab308;
-      --gold-soft: #fef08a;
-      --gold-text: #713f12;
+      --muted: #4b5563;
       --red: #dc2626;
-      --shadow: 0 8px 24px -8px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);
+      --shadow: 0 12px 32px rgba(17, 24, 39, 0.1);
     }
 
     * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, sans-serif; }
@@ -26,104 +27,181 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #ffffff;
+      background-color: var(--bg-color);
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text);
-      padding: 24px 16px 48px;
+      padding: 20px;
       display: flex;
+      align-items: center;
       justify-content: center;
     }
 
-    .container {
+    .shell {
       width: 100%;
-      max-width: 560px;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 18px;
+      align-items: stretch;
     }
 
-    /* Author / Source Card */
-    .brand-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 18px;
+    /* Left slim icon rail (giống thanh dọc bên trái trong ảnh) */
+    .rail {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-outline);
+      border-radius: 20px;
       box-shadow: var(--shadow);
+      padding: 12px 8px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
     }
-    .brand-left {
+    .rail-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .rail-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text);
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
     }
-    .avatar {
-      width: 44px;
-      height: 44px;
+    .rail-btn:hover {
+      background: var(--yellow);
+      border-color: var(--yellow-dark);
+      transform: translateY(-1px);
+    }
+    .rail-avatar {
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #ffe100 0%, #eab308 100%);
+      background: linear-gradient(135deg, #ffd600 0%, #eab308 100%);
       color: #111827;
       font-weight: 800;
-      font-size: 19px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(234, 179, 8, 0.35);
-      flex-shrink: 0;
     }
-    .brand-name {
-      font-size: 16px;
-      font-weight: 700;
+
+    /* Main 2-column area */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-outline);
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+    }
+
+    /* Left: Donate QR Box */
+    .qr-box {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .qr-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: #111827;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .qr-frame {
+      width: 230px;
+      height: 230px;
+      border-radius: 20px;
+      background: var(--glass-bg-strong);
+      border: 2px solid var(--yellow);
+      padding: 12px;
       display: flex;
       align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.22);
+      overflow: hidden;
+    }
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    .qr-placeholder {
+      width: 100%;
+      height: 100%;
+      border: 1.5px dashed #9ca3af;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 12px;
       gap: 6px;
     }
-    .badge-gold {
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--gold-soft);
-      color: var(--gold-text);
-      border: 1px solid #fde68a;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .brand-links {
-      margin-top: 3px;
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .brand-links a {
-      color: var(--gold-dark);
-      text-decoration: none;
+    .qr-caption {
+      margin-top: 12px;
+      font-size: 13px;
       font-weight: 600;
+      color: var(--text);
     }
-    .brand-links a:hover { text-decoration: underline; }
 
-    /* Top Bar */
-    .header {
+    /* Right: Tool Column */
+    .tool-box {
+      padding: 20px;
+    }
+    .tool-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 6px;
+      margin-bottom: 14px;
     }
-    h1 {
+    .tool-title {
       margin: 0;
-      font-size: 22px;
-      letter-spacing: -0.02em;
-    }
-    .sub {
-      margin: 0 0 18px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
+      font-size: 19px;
+      font-weight: 800;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -132,107 +210,83 @@
       text-decoration: none;
       border: 1px solid transparent;
       border-radius: 11px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease;
+      transition: transform 0.08s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
-
-    .btn-gold {
+    .btn-yellow {
       background: linear-gradient(135deg, #ffd600 0%, #eab308 100%);
       color: #111827;
-      font-weight: 700;
-      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.28);
-    }
-    .btn-gold:hover { box-shadow: 0 8px 20px rgba(234, 179, 8, 0.42); }
-
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--gold-text);
-      border-color: #fde68a;
-      font-size: 12px;
-      padding: 7px 11px;
+      box-shadow: 0 5px 14px rgba(234, 179, 8, 0.28);
     }
     .btn-outline {
-      background: #fff;
+      background: rgba(255, 255, 255, 0.72);
       color: var(--text);
-      border-color: #e2e8f0;
+      border-color: rgba(17, 24, 39, 0.14);
     }
-    .btn-outline:hover { background: #f8fafc; }
-
     .btn-danger {
-      background: #fef2f2;
+      background: rgba(254, 242, 242, 0.85);
       color: var(--red);
       border-color: #fecaca;
     }
-    .btn-danger:hover { background: #fee2e2; }
 
-    /* Form Panel */
     .panel {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+      background: var(--glass-bg-strong);
+      border: 1.5px solid var(--yellow);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
     .panel.hidden { display: none; }
     .panel h2 {
-      margin: 0 0 14px;
-      font-size: 16px;
-      color: var(--text);
+      margin: 0 0 10px;
+      font-size: 15px;
     }
-    .field { margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
     input {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
+      border: 1px solid rgba(17, 24, 39, 0.16);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
     input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+      border-color: var(--yellow-dark);
+      box-shadow: 0 0 0 3px rgba(255, 214, 0, 0.25);
     }
-    .form-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
+    .form-actions { display: flex; gap: 8px; }
     .form-actions .btn { flex: 1; }
     .msg {
-      margin-top: 10px;
-      font-size: 13px;
+      margin-top: 8px;
+      font-size: 12px;
       color: #b45309;
-      min-height: 18px;
-      font-weight: 500;
+      min-height: 16px;
+      font-weight: 600;
     }
 
-    /* Server Cards */
     .list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
+      background: var(--glass-bg-strong);
+      border: 1px solid rgba(17, 24, 39, 0.1);
+      border-radius: 15px;
+      padding: 13px 15px;
       position: relative;
       overflow: hidden;
     }
@@ -242,95 +296,162 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 5px;
-      background: linear-gradient(180deg, #ffd600 0%, #eab308 100%);
+      width: 4px;
+      background: var(--yellow);
     }
     .card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     .card-title {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
-      margin: 0;
       word-break: break-word;
     }
-    .card-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      word-break: break-all;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--yellow-soft);
+      color: #713f12;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
     .card-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .card-actions .btn-join { flex: 1; min-width: 110px; }
+    .card-actions .btn-join { flex: 1; min-width: 90px; }
 
     .empty {
       text-align: center;
-      padding: 36px 18px;
-      background: var(--surface);
-      border: 1.5px dashed #fcd34d;
-      border-radius: 18px;
+      padding: 28px 14px;
+      border: 1.5px dashed rgba(234, 179, 8, 0.7);
+      border-radius: 15px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    /* Bottom bar */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-outline);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06);
+    }
+    .pill:hover {
+      border-color: var(--yellow-dark);
+      background: var(--yellow-soft);
+    }
+
+    @media (max-width: 820px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+      .rail {
+        flex-direction: row;
+        padding: 10px 14px;
+      }
+      .rail-group {
+        flex-direction: row;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Author & Source Card -->
-    <div class="brand-card">
-      <div class="brand-left">
-        <div class="avatar">V</div>
-        <div>
-          <div class="brand-name">
-            Vincent
-            <span class="badge-gold">@tkaifi</span>
+  <div class="shell">
+    <!-- Left Glass Sidebar -->
+    <aside class="rail">
+      <div class="rail-group">
+        <div class="rail-avatar" title="Vincent">V</div>
+        <a class="rail-btn" href="https://vincent-kid.vercel.app" target="_blank" rel="noopener" title="Web cá nhân">🏠</a>
+        <a class="rail-btn" href="https://github.com/tkaifi/roblox-join" target="_blank" rel="noopener" title="GitHub">💻</a>
+      </div>
+      <button id="copySiteBtn" class="rail-btn" onclick="copySiteLink()" title="Sao chép link trang">🔗</button>
+    </aside>
+
+    <!-- Main Glass Content -->
+    <div class="main">
+      <div class="grid">
+        <!-- Left: Donate QR Glass Card -->
+        <section class="glass qr-box">
+          <div class="qr-tag">Scan Donate</div>
+          <div class="qr-frame" id="qrFrame">
+            <!-- Khi nào có ảnh QR, đặt file qr.png cạnh index.html hoặc thay src bên dưới -->
+            <div class="qr-placeholder">
+              <strong>QR Donate</strong>
+              <span>(Chờ gắn ảnh QR)</span>
+            </div>
           </div>
-          <div class="brand-links">
-            <span>Web cá nhân:</span>
-            <a href="https://vincent-kid.vercel.app" target="_blank" rel="noopener">vincent-kid.vercel.app</a>
+          <div class="qr-caption">Vincent · @tkaifi</div>
+        </section>
+
+        <!-- Right: Tool Column (Join Roblox không cần VPN) -->
+        <section class="glass tool-box">
+          <div class="tool-header">
+            <h1 class="tool-title">Server VIP</h1>
+            <button class="btn btn-yellow" onclick="openForm()">+ Thêm</button>
           </div>
+
+          <div id="formPanel" class="panel hidden">
+            <h2 id="formTitle">Thêm Server</h2>
+            <div class="field">
+              <label for="nameInput">Tên</label>
+              <input id="nameInput" type="text" placeholder="Ví dụ: Blox Fruits" />
+            </div>
+            <div class="field">
+              <label for="urlInput">Link Roblox</label>
+              <input id="urlInput" type="text" placeholder="https://www.roblox.com/..." />
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-yellow" onclick="saveServer()">Lưu</button>
+              <button class="btn btn-outline" onclick="closeForm()">Hủy</button>
+            </div>
+            <div id="msg" class="msg"></div>
+          </div>
+
+          <div id="serverList" class="list"></div>
+        </section>
+      </div>
+
+      <!-- Bottom Glass Pills -->
+      <footer class="footer">
+        <div class="pill-links">
+          <a class="pill" href="https://vincent-kid.vercel.app" target="_blank" rel="noopener">
+            🌐 vincent-kid.vercel.app
+          </a>
+          <a class="pill" href="https://github.com/tkaifi/roblox-join" target="_blank" rel="noopener">
+            @tkaifi
+          </a>
         </div>
-      </div>
-      <button id="copySiteBtn" class="btn btn-soft" onclick="copySiteLink()">Sao chép link trang</button>
+      </footer>
     </div>
-
-    <div class="header">
-      <h1>Server VIP</h1>
-      <button class="btn btn-gold" onclick="openForm()">+ Thêm</button>
-    </div>
-
-    <div id="formPanel" class="panel hidden">
-      <h2 id="formTitle">Thêm Server</h2>
-      <div class="field">
-        <label for="nameInput">Tên</label>
-        <input id="nameInput" type="text" placeholder="Ví dụ: Blox Fruits" />
-      </div>
-      <div class="field">
-        <label for="urlInput">Link Roblox</label>
-        <input id="urlInput" type="text" placeholder="https://www.roblox.com/..." />
-      </div>
-      <div class="form-actions">
-        <button class="btn btn-gold" onclick="saveServer()">Lưu</button>
-        <button class="btn btn-outline" onclick="closeForm()">Hủy</button>
-      </div>
-      <div id="msg" class="msg"></div>
-    </div>
-
-    <div id="serverList" class="list"></div>
   </div>
 
   <script>
@@ -338,18 +459,11 @@
     let servers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     let editingId = null;
 
-    const legacyUri = localStorage.getItem("roblox_saved_uri");
-    if (legacyUri && servers.length === 0) {
-      servers.push({ id: Date.now().toString(), name: "Server đã lưu", uri: legacyUri });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(servers));
-      localStorage.removeItem("roblox_saved_uri");
-    }
-
     function copySiteLink() {
       const btn = document.getElementById("copySiteBtn");
       navigator.clipboard?.writeText(window.location.href).then(() => {
-        btn.textContent = "Đã chép!";
-        setTimeout(() => { btn.textContent = "Sao chép link trang"; }, 1600);
+        btn.textContent = "✓";
+        setTimeout(() => { btn.textContent = "🔗"; }, 1400);
       });
     }
 
@@ -385,11 +499,11 @@
       if (id) {
         const item = servers.find(s => s.id === id);
         if (!item) return;
-        title.textContent = "Sửa Server VIP";
+        title.textContent = "Sửa Server";
         nameInput.value = item.name;
         urlInput.value = item.uri;
       } else {
-        title.textContent = "Thêm Server VIP";
+        title.textContent = "Thêm Server";
         nameInput.value = "";
         urlInput.value = "";
       }
@@ -409,12 +523,12 @@
       msg.textContent = "";
 
       if (!name) {
-        msg.textContent = "Hãy nhập tên cho server.";
+        msg.textContent = "Hãy nhập tên server.";
         return;
       }
       const uri = toRobloxUri(rawUrl);
       if (!uri) {
-        msg.textContent = "Link không hợp lệ. Hỗ trợ /games/...?privateServerLinkCode=..., /share?code=..., hoặc roblox://...";
+        msg.textContent = "Link không hợp lệ.";
         return;
       }
 
@@ -436,7 +550,7 @@
     function deleteServer(id) {
       const item = servers.find(s => s.id === id);
       if (!item) return;
-      if (!confirm(`Xóa server "${item.name}"?`)) return;
+      if (!confirm(`Xóa "${item.name}"?`)) return;
       servers = servers.filter(s => s.id !== id);
       persist();
       render();
@@ -460,14 +574,13 @@
 
         const top = document.createElement("div");
         top.className = "card-top";
-        top.style.marginBottom = "12px";
 
         const title = document.createElement("div");
         title.className = "card-title";
         title.textContent = item.name;
 
         const badge = document.createElement("span");
-        badge.className = "badge-gold";
+        badge.className = "badge";
         const placeMatch = item.uri.match(/placeId=(\d+)/);
         const shareMatch = item.uri.match(/share_links\?code=([^&]+)/);
         badge.textContent = placeMatch ? `ID ${placeMatch[1]}` : (shareMatch ? "Mobile" : "Link");
@@ -478,7 +591,7 @@
         actions.className = "card-actions";
 
         const joinBtn = document.createElement("a");
-        joinBtn.className = "btn btn-gold btn-join";
+        joinBtn.className = "btn btn-yellow btn-join";
         joinBtn.href = item.uri;
         joinBtn.textContent = "Vào";
 
