@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vào Roblox Server Riêng</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .btn-blue { background: #2563eb; margin-bottom: 14px; }
+    .btn:active { opacity: 0.9; }
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #fbbf24;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Vào Server Riêng Roblox</h1>
+    <p>Dán link Roblox dạng <code>/games/&lt;ID&gt;/...?privateServerLinkCode=...</code> hoặc <code>roblox://...</code> để mở thẳng vào app.</p>
+
+    <a id="savedBtn" class="btn btn-blue" style="display: none;" href="#">
+      Vào Server đã lưu trên máy
+    </a>
+
+    <label for="urlInput">Dán link Roblox:</label>
+    <input id="urlInput" type="text" placeholder="https://www.roblox.com/games/..." />
+    <button class="btn" onclick="joinCustom()">Mở thẳng vào Roblox</button>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "roblox_saved_uri";
+    const savedBtn = document.getElementById("savedBtn");
+    const savedUri = localStorage.getItem(STORAGE_KEY);
+
+    if (savedUri) {
+      savedBtn.href = savedUri;
+      savedBtn.style.display = "block";
+    }
+
+    function toRobloxUri(raw) {
+      if (raw.startsWith("roblox://")) return raw;
+      const placeMatch = raw.match(/\/games\/(\d+)/);
+      const codeMatch = raw.match(/[?&](?:privateServerLinkCode|linkCode)=([^&]+)/);
+      if (placeMatch && codeMatch) {
+        return `roblox://placeId=${placeMatch[1]}&linkCode=${codeMatch[1]}`;
+      }
+      return null;
+    }
+
+    function joinCustom() {
+      const raw = document.getElementById("urlInput").value.trim();
+      const msg = document.getElementById("msg");
+      msg.textContent = "";
+
+      if (!raw) {
+        msg.textContent = "Hãy dán link vào ô trên trước.";
+        return;
+      }
+
+      const target = toRobloxUri(raw);
+      if (!target) {
+        msg.textContent = "Link cần có /games/<ID> và privateServerLinkCode=...";
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEY, target);
+      savedBtn.href = target;
+      savedBtn.style.display = "block";
+      window.location.href = target;
+    }
+  </script>
+</body>
+</html>
