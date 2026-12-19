@@ -3,101 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vào Roblox Server Riêng</title>
+  <title>Quản lý Server VIP Roblox</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       background: #0f172a;
       color: #f8fafc;
-      padding: 16px;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
     }
-    .card {
+    .container {
       width: 100%;
-      max-width: 440px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      max-width: 520px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
     h1 {
-      margin: 0 0 8px;
+      margin: 0;
       font-size: 20px;
     }
-    p {
-      margin: 0 0 16px;
-      font-size: 14px;
+    .sub {
+      margin: 0 0 18px;
+      font-size: 13px;
       color: #94a3b8;
-      line-height: 1.5;
+      line-height: 1.45;
     }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn:active { opacity: 0.88; }
+    .btn-primary { background: #2563eb; }
+    .btn-green { background: #16a34a; }
+    .btn-amber { background: #d97706; }
+    .btn-red { background: #dc2626; }
+    .btn-ghost { background: #334155; color: #e2e8f0; }
+
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .panel.hidden { display: none; }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+    .field { margin-bottom: 12px; }
     label {
       display: block;
       font-size: 13px;
       color: #cbd5e1;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     input {
       width: 100%;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid #475569;
       background: #0f172a;
       color: #f8fafc;
       font-size: 14px;
     }
-    .btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: #16a34a;
-      color: #fff;
-      font-weight: 600;
-      font-size: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      margin-top: 12px;
+    .form-actions {
+      display: flex;
+      gap: 10px;
     }
-    .btn-blue { background: #2563eb; margin-bottom: 14px; }
-    .btn:active { opacity: 0.9; }
+    .form-actions .btn { flex: 1; }
     .msg {
       margin-top: 10px;
       font-size: 13px;
       color: #fbbf24;
       min-height: 18px;
     }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      word-break: break-word;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .card-actions .btn-join { flex: 1; }
+    .empty {
+      text-align: center;
+      padding: 32px 16px;
+      background: #1e293b;
+      border: 1px dashed #334155;
+      border-radius: 14px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Vào Server Riêng Roblox</h1>
-    <p>Dán link Roblox dạng <code>/games/&lt;ID&gt;/...?privateServerLinkCode=...</code> hoặc <code>roblox://...</code> để mở thẳng vào app.</p>
+  <div class="container">
+    <div class="header">
+      <h1>Server VIP Roblox</h1>
+      <button class="btn btn-primary" onclick="openForm()">+ Thêm Server VIP</button>
+    </div>
+    <p class="sub">
+      Dữ liệu lưu riêng trên trình duyệt máy bạn (<code>localStorage</code>), không đồng bộ công khai.
+    </p>
 
-    <a id="savedBtn" class="btn btn-blue" style="display: none;" href="#">
-      Vào Server đã lưu trên máy
-    </a>
+    <div id="formPanel" class="panel hidden">
+      <h2 id="formTitle">Thêm Server VIP</h2>
+      <div class="field">
+        <label for="nameInput">Tên server</label>
+        <input id="nameInput" type="text" placeholder="Ví dụ: Blox Fruits cày đêm" />
+      </div>
+      <div class="field">
+        <label for="urlInput">Link Roblox (dạng /games/...?privateServerLinkCode=... hoặc roblox://...)</label>
+        <input id="urlInput" type="text" placeholder="https://www.roblox.com/games/..." />
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-green" onclick="saveServer()">Lưu</button>
+        <button class="btn btn-ghost" onclick="closeForm()">Hủy</button>
+      </div>
+      <div id="msg" class="msg"></div>
+    </div>
 
-    <label for="urlInput">Dán link Roblox:</label>
-    <input id="urlInput" type="text" placeholder="https://www.roblox.com/games/..." />
-    <button class="btn" onclick="joinCustom()">Mở thẳng vào Roblox</button>
-    <div id="msg" class="msg"></div>
+    <div id="serverList" class="list"></div>
   </div>
 
   <script>
-    const STORAGE_KEY = "roblox_saved_uri";
-    const savedBtn = document.getElementById("savedBtn");
-    const savedUri = localStorage.getItem(STORAGE_KEY);
+    const STORAGE_KEY = "roblox_vip_servers_v1";
+    let servers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let editingId = null;
 
-    if (savedUri) {
-      savedBtn.href = savedUri;
-      savedBtn.style.display = "block";
+    // Migrate old single saved URI if present
+    const legacyUri = localStorage.getItem("roblox_saved_uri");
+    if (legacyUri && servers.length === 0) {
+      servers.push({ id: Date.now().toString(), name: "Server đã lưu", uri: legacyUri });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(servers));
+      localStorage.removeItem("roblox_saved_uri");
     }
 
     function toRobloxUri(raw) {
@@ -110,27 +189,129 @@
       return null;
     }
 
-    function joinCustom() {
-      const raw = document.getElementById("urlInput").value.trim();
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(servers));
+    }
+
+    function openForm(id = null) {
+      editingId = id;
+      const panel = document.getElementById("formPanel");
+      const title = document.getElementById("formTitle");
+      const nameInput = document.getElementById("nameInput");
+      const urlInput = document.getElementById("urlInput");
+      const msg = document.getElementById("msg");
+
+      msg.textContent = "";
+      if (id) {
+        const item = servers.find(s => s.id === id);
+        if (!item) return;
+        title.textContent = "Sửa Server VIP";
+        nameInput.value = item.name;
+        urlInput.value = item.uri;
+      } else {
+        title.textContent = "Thêm Server VIP";
+        nameInput.value = "";
+        urlInput.value = "";
+      }
+      panel.classList.remove("hidden");
+      nameInput.focus();
+    }
+
+    function closeForm() {
+      editingId = null;
+      document.getElementById("formPanel").classList.add("hidden");
+    }
+
+    function saveServer() {
+      const name = document.getElementById("nameInput").value.trim();
+      const rawUrl = document.getElementById("urlInput").value.trim();
       const msg = document.getElementById("msg");
       msg.textContent = "";
 
-      if (!raw) {
-        msg.textContent = "Hãy dán link vào ô trên trước.";
+      if (!name) {
+        msg.textContent = "Hãy nhập tên cho server.";
+        return;
+      }
+      const uri = toRobloxUri(rawUrl);
+      if (!uri) {
+        msg.textContent = "Link không hợp lệ. Cần có /games/<ID> và privateServerLinkCode=... (hoặc roblox://...).";
         return;
       }
 
-      const target = toRobloxUri(raw);
-      if (!target) {
-        msg.textContent = "Link cần có /games/<ID> và privateServerLinkCode=...";
-        return;
+      if (editingId) {
+        const idx = servers.findIndex(s => s.id === editingId);
+        if (idx !== -1) {
+          servers[idx].name = name;
+          servers[idx].uri = uri;
+        }
+      } else {
+        servers.unshift({ id: Date.now().toString(), name, uri });
       }
 
-      localStorage.setItem(STORAGE_KEY, target);
-      savedBtn.href = target;
-      savedBtn.style.display = "block";
-      window.location.href = target;
+      persist();
+      closeForm();
+      render();
     }
+
+    function deleteServer(id) {
+      const item = servers.find(s => s.id === id);
+      if (!item) return;
+      if (!confirm(`Xóa server "${item.name}"?`)) return;
+      servers = servers.filter(s => s.id !== id);
+      persist();
+      render();
+    }
+
+    function render() {
+      const list = document.getElementById("serverList");
+      list.innerHTML = "";
+
+      if (servers.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = 'Chưa có server nào. Bấm "+ Thêm Server VIP" ở trên để tạo thẻ mới.';
+        list.appendChild(empty);
+        return;
+      }
+
+      servers.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.name;
+
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        const placeMatch = item.uri.match(/placeId=(\d+)/);
+        meta.textContent = placeMatch ? `Place ID: ${placeMatch[1]}` : "Roblox Deep Link";
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const joinBtn = document.createElement("a");
+        joinBtn.className = "btn btn-green btn-join";
+        joinBtn.href = item.uri;
+        joinBtn.textContent = "Vào";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn btn-amber";
+        editBtn.textContent = "Sửa";
+        editBtn.onclick = () => openForm(item.id);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn btn-red";
+        delBtn.textContent = "Xóa";
+        delBtn.onclick = () => deleteServer(item.id);
+
+        actions.append(joinBtn, editBtn, delBtn);
+        card.append(title, meta, actions);
+        list.appendChild(card);
+      });
+    }
+
+    render();
   </script>
 </body>
 </html>
