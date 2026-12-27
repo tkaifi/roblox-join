@@ -410,6 +410,24 @@
       return null;
     }
 
+    function toWebUrl(uri) {
+      const placeMatch = uri.match(/placeId=(\d+)/);
+      const codeMatch = uri.match(/[?&]linkCode=([^&]+)/);
+      if (placeMatch && codeMatch) {
+        return `https://www.roblox.com/games/${placeMatch[1]}/?privateServerLinkCode=${codeMatch[1]}`;
+      }
+      const shareMatch = uri.match(/share_links\?code=([^&]+)(?:&type=([^&]+))?/);
+      if (shareMatch) {
+        const type = shareMatch[2] || "Server";
+        return `https://www.roblox.com/share?code=${shareMatch[1]}&type=${type}`;
+      }
+      return null;
+    }
+
+    function isWindows() {
+      return /Win/i.test(navigator.userAgent || navigator.platform || "");
+    }
+
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(servers));
     }
@@ -519,7 +537,14 @@
 
         const joinBtn = document.createElement("a");
         joinBtn.className = "btn btn-join";
-        joinBtn.href = item.uri;
+        const winWebUrl = isWindows() ? toWebUrl(item.uri) : null;
+        if (winWebUrl) {
+          joinBtn.href = winWebUrl;
+          joinBtn.target = "_blank";
+          joinBtn.rel = "noopener";
+        } else {
+          joinBtn.href = item.uri;
+        }
         joinBtn.textContent = "Vào";
 
         const copyBtn = document.createElement("button");
